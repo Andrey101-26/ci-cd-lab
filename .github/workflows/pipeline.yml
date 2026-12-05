@@ -37,7 +37,7 @@ jobs:
         run: |
           docker run --detach --rm --name ci-site --publish 127.0.0.1:8080:80 ci-cd-lab:ci
           trap 'docker stop ci-site >/dev/null' EXIT
-          curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 http://localhost:8080/ --output page.html
+          curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-delay 1 http://127.0.0.1:8080/ --output page.html
           grep -Fq "GitHub — ${GITHUB_REPOSITORY_OWNER}" page.html
           echo OK
 
@@ -75,6 +75,6 @@ jobs:
           docker pull "$image:latest"
           docker run --detach --rm --name published-site --publish 127.0.0.1:8081:80 "$image:latest"
           trap 'docker stop published-site >/dev/null' EXIT
-          curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 http://localhost:8081/ --output published-page.html
+          curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-delay 1 http://127.0.0.1:8081/ --output published-page.html
           grep -Fq "GitHub — ${GITHUB_REPOSITORY_OWNER}" published-page.html
           echo OK
